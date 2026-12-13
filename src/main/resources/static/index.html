@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Management</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div><h1>Employee Management</h1><p>Manage your team in one place</p></div><span class="pill">Admin Dashboard</span></header>
+<main>
+<section class="stats">
+ <article><span>Total Employees</span><strong id="total">0</strong></article>
+ <article><span>Departments</span><strong id="departments">0</strong></article>
+ <article><span>Average Salary</span><strong id="average">₹0</strong></article>
+</section>
+<section class="panel">
+ <div class="section-title"><div><h2 id="formTitle">Add Employee</h2><p>Enter employee details below</p></div></div>
+ <form id="employeeForm">
+  <input type="hidden" id="employeeId">
+  <label>Full Name<input id="name" required placeholder="Enter full name"></label>
+  <label>Email Address<input id="email" type="email" required placeholder="name@example.com"></label>
+  <label>Department<input id="department" placeholder="e.g. IT"></label>
+  <label>Position<input id="position" placeholder="e.g. Developer"></label>
+  <label>Monthly Salary (₹)<input id="salary" type="number" min="0" step="1" placeholder="25000"></label>
+  <div class="actions"><button type="submit" id="saveBtn">Save Employee</button><button type="button" class="secondary" id="cancelBtn" hidden>Cancel</button></div>
+ </form>
+ <p id="message" role="status"></p>
+</section>
+<section class="panel">
+ <div class="section-title"><div><h2>Employee Directory</h2><p>View, edit and remove employees</p></div><button class="secondary" id="refreshBtn">Refresh</button></div>
+ <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Position</th><th>Salary</th><th>Actions</th></tr></thead><tbody id="employeeRows"><tr><td colspan="6">Loading employees...</td></tr></tbody></table></div>
+</section>
+</main>
+<footer>Employee Management System · Java + Spring Boot + MongoDB</footer>
+<script src="/app.js"></script>
+</body></html>
